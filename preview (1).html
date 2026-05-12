@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards Inclusivos - Industrialização</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#003366,#00509d);
+    color:#222;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    text-align:center;
+    color:#f2f2f2;
+    margin-bottom:30px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.flashcard{
+    perspective:1000px;
+    height:320px;
+}
+
+.card{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 0.8s;
+    cursor:pointer;
+}
+
+.flashcard:hover .card{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    backface-visibility:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    padding:20px;
+    box-sizing:border-box;
+}
+
+.front{
+    background:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.back{
+    background:#ffcc00;
+    transform:rotateY(180deg);
+    overflow:auto;
+}
+
+.emoji{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#003366;
+}
+
+.pergunta{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.resposta{
+    font-size:18px;
+    line-height:1.5;
+}
+
+.atividade{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-top:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.atividade h2{
+    text-align:center;
+}
+
+ul{
+    line-height:2;
+}
+
+footer{
+    text-align:center;
+    color:white;
+    margin-top:40px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏭 Flashcards Inclusivos</h1>
+<p class="subtitulo">
+Industrialização e Transformações no Trabalho
+</p>
+
+<div class="container">
+
+<!-- CARD 1 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🏭</div>
+<div class="pergunta">
+O que foi a Revolução Industrial?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Surgiram fábricas.<br><br>
+✅ Máquinas começaram a produzir mais rápido.<br><br>
+✅ O trabalho mudou.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">⚙️</div>
+<div class="pergunta">
+O que é mecanização?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Uso de máquinas no trabalho.<br><br>
+✅ Produção mais rápida.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">💡</div>
+<div class="pergunta">
+Como a eletricidade ajudou?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Melhorou fábricas.<br><br>
+✅ Ajudou transportes.<br><br>
+✅ Facilitou comunicação.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🌍</div>
+<div class="pergunta">
+Todos os países se industrializaram iguais?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+❌ Não.<br><br>
+✅ Algumas regiões cresceram mais rápido.<br><br>
+✅ Outras cresceram mais devagar.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🇪🇺</div>
+<div class="pergunta">
+Onde começou a Revolução Industrial?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Na Europa Ocidental.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🇧🇷</div>
+<div class="pergunta">
+O Brasil se industrializou cedo?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+❌ Não.<br><br>
+✅ O Brasil começou sua industrialização mais tarde.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 7 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🚜</div>
+<div class="pergunta">
+O que é êxodo rural?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Pessoas saíram do campo.<br><br>
+✅ Foram morar nas cidades para trabalhar.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🏙️</div>
+<div class="pergunta">
+O que aconteceu com as cidades?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Cresceram rapidamente.<br><br>
+✅ Mais fábricas e pessoas.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 9 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">⚠️</div>
+<div class="pergunta">
+Quais problemas surgiram?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Poluição.<br><br>
+✅ Desigualdade social.<br><br>
+✅ Trabalho difícil.
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- CARD 10 -->
+<div class="flashcard">
+<div class="card">
+
+<div class="face front">
+<div class="emoji">🌱</div>
+<div class="pergunta">
+O que precisamos fazer no futuro?
+</div>
+</div>
+
+<div class="face back">
+<h2>Resposta</h2>
+<div class="resposta">
+✅ Cuidar do meio ambiente.<br><br>
+✅ Investir em educação.<br><br>
+✅ Criar trabalhos melhores.
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ATIVIDADES -->
+<div class="atividade">
+
+<h2>🎮 Atividades Adaptadas</h2>
+
+<ul>
+<li>🖍️ Ligue imagens às palavras corretas.</li>
+
+<li>✅❌ Marque verdadeiro ou falso.</li>
+
+<li>🧩 Complete frases com figuras.</li>
+
+<li>🎨 Pinte tecnologias e ações sustentáveis.</li>
+
+<li>😊 Escolha emojis para mostrar sentimentos.</li>
+
+<li>🗣️ Responda perguntas orais simples.</li>
+
+<li>👥 Faça atividades em dupla.</li>
+
+<li>📚 Use apoio visual e pictogramas.</li>
+</ul>
+
+</div>
+
+<footer>
+✨ Educação Inclusiva • Linguagem Alternativa • 9º Ano
+</footer>
+
+</body>
+</html>

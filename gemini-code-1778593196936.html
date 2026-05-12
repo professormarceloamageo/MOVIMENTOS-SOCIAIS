@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Movimentos Sociais - CAA</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #22c55e;
+            --bg: #f8fafc;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        #score-container { font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-bottom: 15px; }
+        
+        .game-board { display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap; max-width: 1100px; }
+        
+        /* Estilo das imagens de arraste */
+        .images-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .item-img { width: 100px; height: 100px; cursor: grab; border: 3px solid #e2e8f0; border-radius: 8px; object-fit: cover; transition: transform 0.2s; }
+        .item-img:active { cursor: grabbing; transform: scale(1.1); }
+
+        /* Estilo dos campos de destino */
+        .targets-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .target-slot { width: 180px; height: 120px; border: 3px dashed var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; background: #fff; font-weight: bold; color: #1e293b; font-size: 1.1rem; }
+        .target-slot.drag-over { background-color: #dbeafe; border-style: solid; }
+        .target-slot.filled { border-color: var(--success); background-color: #f0fdf4; border-style: solid; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Desafio: Movimentos Sociais da América Latina</h1>
+    <p>Arraste a imagem correta para o nome correspondente.</p>
+</div>
+
+<div id="score-container">Pontuação: <span id="score">0</span></div>
+
+<div class="game-board">
+    <div class="images-container" id="imagesContainer">
+        <!-- Imagens geradas via JS -->
+    </div>
+
+    <div class="targets-container" id="targetsContainer">
+        <!-- Alvos gerados via JS -->
+    </div>
+</div>
+
+<script>
+    // Dados baseados nos temas de movimentos sociais rurais e industriais
+    const gameItems = [
+        { id: 1, name: "Reforma Agrária", color: "FF5733" },
+        { id: 2, name: "Líder Indígena", color: "33FF57" },
+        { id: 3, name: "Protesto Urbano", color: "3357FF" },
+        { id: 4, name: "Quilombolas", color: "F1C40F" },
+        { id: 5, name: "Zapatistas", color: "8E44AD" },
+        { id: 6, name: "Escola Rural", color: "16A085" },
+        { id: 7, name: "Sindicato Industrial", color: "E67E22" },
+        { id: 8, name: "Meio Ambiente", color: "27AE60" }
+    ];
+
+    let score = 0;
+    const synth = window.speechSynthesis;
+
+    function falar(texto) {
+        synth.cancel();
+        const utter = new SpeechSynthesisUtterance(texto);
+        utter.lang = 'pt-BR';
+        utter.rate = 0.9;
+        synth.speak(utter);
+    }
+
+    function init() {
+        const imagesContainer = document.getElementById('imagesContainer');
+        const targetsContainer = document.getElementById('targetsContainer');
+        
+        // Embaralha as imagens para não ficarem na mesma ordem dos nomes
+        const shuffledImages = [...gameItems].sort(() => Math.random() - 0.5);
+
+        shuffledImages.forEach(item => {
+            const img = document.createElement('img');
+            img.src = `https://via.placeholder.com/100/${item.color}/ffffff?text=IMG`;
+            img.className = 'item-img';
+            img.draggable = true;
+            img.id = `img-${item.id}`;
+            img.alt = item.name;
+            
+            img.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text', item.id);
+                falar(item.name);
+            });
+            
+            imagesContainer.appendChild(img);
+        });
+
+        gameItems.forEach(item => {
+            const slot = document.createElement('div');
+            slot.className = 'target-slot';
+            slot.textContent = item.name;
+            slot.dataset.id = item.id;
+
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('dragenter', () => slot.classList.add('drag-over'));
+            slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+
+            slot.addEventListener('drop', (e) => {
+                slot.classList.remove('drag-over');
+                const draggedId = e.dataTransfer.setData ? e.dataTransfer.getData('text') : null;
+                
+                if (draggedId == slot.dataset.id) {
+                    const imgElement = document.getElementById(`img-${draggedId}`);
+                    imgElement.style.visibility = 'hidden';
+                    slot.classList.add('filled');
+                    slot.style.pointerEvents = 'none';
+                    score += 10;
+                    document.getElementById('score').textContent = score;
+                    falar("Correto! " + item.name);
+                } else {
+                    falar("Tente novamente!");
+                }
+            });
+
+            targetsContainer.appendChild(slot);
+        });
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
